@@ -297,6 +297,7 @@ func createTestInput(
 		authcodec.NewBech32Codec(sdk.Bech32MainPrefix),
 		sdk.Bech32MainPrefix,
 		authtypes.NewModuleAddress(govtypes.ModuleName).String(),
+		runtime.NewNamespaceKVStoreService(keys[authtypes.StoreKey]),
 	)
 	blockedAddrs := make(map[string]bool)
 	for acc := range maccPerms {
@@ -311,6 +312,7 @@ func createTestInput(
 		blockedAddrs,
 		authtypes.NewModuleAddress(banktypes.ModuleName).String(),
 		logger,
+		runtime.NewNamespaceKVStoreService(keys[banktypes.StoreKey]),
 	)
 	require.NoError(t, bankKeeper.SetParams(ctx, banktypes.DefaultParams()))
 

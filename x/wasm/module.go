@@ -179,13 +179,13 @@ func (AppModule) QuerierRoute() string {
 // InitGenesis performs genesis initialization for the wasm module. It returns
 // no validator updates.
 func (am AppModule) InitGenesis(ctx sdk.Context, cdc codec.JSONCodec, data json.RawMessage) []abci.ValidatorUpdate {
-	var genesisState types.GenesisState
-	cdc.MustUnmarshalJSON(data, &genesisState)
-	validators, err := keeper.InitGenesis(ctx, am.keeper, genesisState)
-	if err != nil {
-		panic(err)
-	}
-	return validators
+	//var genesisState types.GenesisState
+	//cdc.MustUnmarshalJSON(data, &genesisState)
+	//validators, err := keeper.InitGenesis(ctx, am.keeper, genesisState)
+	//if err != nil {
+	//	panic(err)
+	//}
+	return nil
 }
 
 // ExportGenesis returns the exported genesis state as raw bytes for the wasm

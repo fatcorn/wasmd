@@ -1337,3 +1337,8 @@ func (h DefaultWasmVMContractResponseHandler) Handle(ctx sdk.Context, contractAd
 	}
 	return result, nil
 }
+
+// GetCdc return the cdc
+func (k Keeper) GetCdc() codec.BinaryCodec {
+	return k.cdc
+}

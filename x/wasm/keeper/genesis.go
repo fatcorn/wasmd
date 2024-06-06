@@ -2,11 +2,11 @@ package keeper
 
 import (
 	"context"
-
-	abci "github.com/cometbft/cometbft/abci/types"
-
 	errorsmod "cosmossdk.io/errors"
-
+	"fmt"
+	abci "github.com/cometbft/cometbft/abci/types"
+	types2 "github.com/cometbft/cometbft/types"
+	"github.com/cosmos/cosmos-sdk/codec"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 
 	"github.com/CosmWasm/wasmd/x/wasm/types"
@@ -17,10 +17,26 @@ type ValidatorSetSource interface {
 	ApplyAndReturnValidatorSetUpdates(context.Context) (updates []abci.ValidatorUpdate, err error)
 }
 
+//// NamespaceInitGenesis namespace initializes genesis state based on exported genesis
+//func NamespaceInitGenesis(ctx sdk.Context,
+//	keeper *Keeper,
+//	genesis sdk.NamespaceGenesis) {
+//
+//	ctx.Logger().Info(fmt.Sprintf("Namespace init genesis %s namespaceId= %v", types.ModuleName, genesis.NamespaceId))
+//	cdc := keeper.GetCdc().(codec.Codec)
+//
+//	var genesisState types.GenesisState
+//	cdc.MustUnmarshalJSON(genesis.Data, &genesisState)
+//	_, err := InitGenesis(ctx, keeper, genesisState, genesis.NamespaceId)
+//	if err != nil {
+//		return
+//	}
+//}
+
 // InitGenesis sets supply information for genesis.
 //
 // CONTRACT: all types of accounts must have been already initialized/created
-func InitGenesis(ctx sdk.Context, keeper *Keeper, data types.GenesisState) ([]abci.ValidatorUpdate, error) {
+func InitGenesis(ctx sdk.Context, keeper *Keeper, data types.GenesisState, namespaceId types2.Namespace) ([]abci.ValidatorUpdate, error) {
 	contractKeeper := NewGovPermissionKeeper(keeper)
 	err := keeper.SetParams(ctx, data.Params)
 	if err != nil {
@@ -132,4 +148,33 @@ func ExportGenesis(ctx sdk.Context, keeper *Keeper) *types.GenesisState {
 	}
 
 	return &genState
+}
+
+// ChainserviceHandler the namespace init genesis handler
+type ChainserviceHandler struct {
+	keeper Keeper
+}
+
+// NamespaceInitGenesis namespace initializes the module's state from a provided genesis state.
+func (c ChainserviceHandler) NamespaceInitGenesis(ctx sdk.Context, genesis sdk.NamespaceGenesis) error {
+
+	ctx.Logger().Info(fmt.Sprintf("Namespace init genesis %s namespaceId= %v", types.ModuleName, genesis.NamespaceId))
+	cdc := c.keeper.GetCdc().(codec.Codec)
+
+	var genesisState types.GenesisState
+
+	err := cdc.UnmarshalJSON(genesis.Data, &genesisState)
+	if err != nil {
+		return err
+	}
+	_, err = InitGenesis(ctx, &c.keeper, genesisState, genesis.NamespaceId)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// NewChainserviceHandler create new handler
+func NewChainserviceHandler(k Keeper) ChainserviceHandler {
+	return ChainserviceHandler{keeper: k}
 }

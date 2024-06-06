@@ -5,7 +5,6 @@ import (
 	errorsmod "cosmossdk.io/errors"
 	"fmt"
 	abci "github.com/cometbft/cometbft/abci/types"
-	types2 "github.com/cometbft/cometbft/types"
 	"github.com/cosmos/cosmos-sdk/codec"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 
@@ -36,7 +35,7 @@ type ValidatorSetSource interface {
 // InitGenesis sets supply information for genesis.
 //
 // CONTRACT: all types of accounts must have been already initialized/created
-func InitGenesis(ctx sdk.Context, keeper *Keeper, data types.GenesisState, namespaceId types2.Namespace) ([]abci.ValidatorUpdate, error) {
+func InitGenesis(ctx sdk.Context, keeper *Keeper, data types.GenesisState) ([]abci.ValidatorUpdate, error) {
 	contractKeeper := NewGovPermissionKeeper(keeper)
 	err := keeper.SetParams(ctx, data.Params)
 	if err != nil {
@@ -167,7 +166,7 @@ func (c ChainserviceHandler) NamespaceInitGenesis(ctx sdk.Context, genesis sdk.N
 	if err != nil {
 		return err
 	}
-	_, err = InitGenesis(ctx, &c.keeper, genesisState, genesis.NamespaceId)
+	_, err = InitGenesis(ctx, &c.keeper, genesisState)
 	if err != nil {
 		return err
 	}

@@ -324,6 +324,7 @@ func createTestInput(
 		authtypes.NewModuleAddress(stakingtypes.ModuleName).String(),
 		authcodec.NewBech32Codec(sdk.GetConfig().GetBech32ValidatorAddrPrefix()),
 		authcodec.NewBech32Codec(sdk.GetConfig().GetBech32ConsensusAddrPrefix()),
+		runtime.NewNamespaceKVStoreService(keys[stakingtypes.StoreKey]),
 	)
 	stakingtypes.DefaultParams()
 	require.NoError(t, stakingKeeper.SetParams(ctx, TestingStakeParams))

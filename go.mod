@@ -215,7 +215,7 @@ require (
 replace (
 	github.com/99designs/keyring => github.com/cosmos/keyring v1.2.0
 	github.com/cometbft/cometbft => git.everylink.ai/public/shared-comebft v0.38.7-0.20240611014808-61b8b13f956e
-	github.com/cosmos/cosmos-sdk => git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240611015121-c7909f741104
+	github.com/cosmos/cosmos-sdk => git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240612061708-75cb651158cb
 
 	// dgrijalva/jwt-go is deprecated and doesn't receive security updates.
 	// See: https://github.com/cosmos/cosmos-sdk/issues/13134

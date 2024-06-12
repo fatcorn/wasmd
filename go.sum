@@ -219,8 +219,8 @@ cosmossdk.io/x/upgrade v0.1.0/go.mod h1:/6jjNGbiPCNtmA1N+rBtP601sr0g4ZXuj3yC6ClP
 dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
 filippo.io/edwards25519 v1.0.0 h1:0wAIcmJUqRdI8IJ/3eGi5/HwXZWPujYXXlkrQogz0Ek=
 filippo.io/edwards25519 v1.0.0/go.mod h1:N1IkdkCkiLB6tki+MYJoSx2JTY9NUlxZE7eHn5EwJns=
-git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240611015121-c7909f741104 h1:hhxtC2IWLFayhgCcVtFrQerwBoOq1+E3lR5UZ5BqI4g=
-git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240611015121-c7909f741104/go.mod h1:Xxm1k9Py9LhrEl6ve6vDcxP/KtgRNxulTvKuJvfpsXk=
+git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240612061708-75cb651158cb h1:5+eXQ+tsnKL3/lNNq+dcMkifr2ih8NDEdrMY1Rhd/do=
+git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240612061708-75cb651158cb/go.mod h1:Xxm1k9Py9LhrEl6ve6vDcxP/KtgRNxulTvKuJvfpsXk=
 git.everylink.ai/public/shared-comebft v0.38.7-0.20240611014808-61b8b13f956e h1:MsUAN1lRkgx5+RBJcPmuUdPkVwNRRqWNDeyqY1g1R3k=
 git.everylink.ai/public/shared-comebft v0.38.7-0.20240611014808-61b8b13f956e/go.mod h1:9M+LcWH/mf/JvPgl4CD7gvpncrb2dM0m9uH77YZqPhQ=
 github.com/99designs/go-keychain v0.0.0-20191008050251-8e49817e8af4 h1:/vQbFIOMbk2FiG/kXiLl8BRyzTWDw7gX/Hz7Dd5eDMs=

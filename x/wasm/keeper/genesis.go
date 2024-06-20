@@ -166,6 +166,11 @@ func (c ChainserviceHandler) NamespaceInitGenesis(ctx sdk.Context, genesis sdk.N
 	if err != nil {
 		return err
 	}
+
+	err = types.ValidateGenesis(genesisState)
+	if err != nil {
+		return err
+	}
 	_, err = InitGenesis(ctx, &c.keeper, genesisState)
 	if err != nil {
 		return err

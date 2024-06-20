@@ -219,8 +219,8 @@ cosmossdk.io/x/upgrade v0.1.0/go.mod h1:/6jjNGbiPCNtmA1N+rBtP601sr0g4ZXuj3yC6ClP
 dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
 filippo.io/edwards25519 v1.0.0 h1:0wAIcmJUqRdI8IJ/3eGi5/HwXZWPujYXXlkrQogz0Ek=
 filippo.io/edwards25519 v1.0.0/go.mod h1:N1IkdkCkiLB6tki+MYJoSx2JTY9NUlxZE7eHn5EwJns=
-git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240615033758-acb1454f4fd3 h1:zPDlq9/nmUeSagw3IXVGjaIZVwldOJZVlCqhF9uQwtw=
-git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240615033758-acb1454f4fd3/go.mod h1:qm3FxFDbFFNxtVH37FgkeKVXdpRF6YDCHP3Mx9Ma+ds=
+git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240620031911-2ee663af7c14 h1:zhMpjkNKhimeh8r3ZiCOWTofS0tYGJ4BST4TsUpgonQ=
+git.everylink.ai/public/cosmos-sdk v0.50.6-0.20240620031911-2ee663af7c14/go.mod h1:ky7B24BA+qSRN1m1mTqo3GL76f++uBomq+xCfF8THMs=
 github.com/99designs/go-keychain v0.0.0-20191008050251-8e49817e8af4 h1:/vQbFIOMbk2FiG/kXiLl8BRyzTWDw7gX/Hz7Dd5eDMs=
 github.com/99designs/go-keychain v0.0.0-20191008050251-8e49817e8af4/go.mod h1:hN7oaIRCjzsZ2dE+yG5k+rsdt3qcwykqK6HVGcKwsw4=
 github.com/Azure/go-ansiterm v0.0.0-20230124172434-306776ec8161 h1:L/gRVlceqvL25UVaW/CKtUDjefjrs0SPonmDGUVOYP0=

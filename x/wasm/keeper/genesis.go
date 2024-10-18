@@ -3,12 +3,16 @@ package keeper
 import (
 	"context"
 	errorsmod "cosmossdk.io/errors"
+	circuittypes "cosmossdk.io/x/circuit/types"
 	"fmt"
+	"github.com/CosmWasm/wasmd/x/wasm/types"
 	abci "github.com/cometbft/cometbft/abci/types"
+	bfttypes "github.com/cometbft/cometbft/types"
 	"github.com/cosmos/cosmos-sdk/codec"
 	sdk "github.com/cosmos/cosmos-sdk/types"
-
-	"github.com/CosmWasm/wasmd/x/wasm/types"
+	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
+	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
+	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 )
 
 // ValidatorSetSource is a subset of the staking keeper
@@ -152,6 +156,17 @@ func ExportGenesis(ctx sdk.Context, keeper *Keeper) *types.GenesisState {
 // ChainserviceHandler the namespace init genesis handler
 type ChainserviceHandler struct {
 	keeper Keeper
+}
+
+func (_c ChainserviceHandler) ListDependentModulesStoreNames() []bfttypes.DependModuleStoreInfo {
+	return []bfttypes.DependModuleStoreInfo{
+		bfttypes.DependModuleStoreInfoNew(banktypes.StoreKey, bfttypes.DependModuleStoreTypeKV),
+		bfttypes.DependModuleStoreInfoNew(banktypes.MemoryKey, bfttypes.DependModuleStoreTypeKV),
+		bfttypes.DependModuleStoreInfoNew(authtypes.StoreKey, bfttypes.DependModuleStoreTypeKV),
+		bfttypes.DependModuleStoreInfoNew(circuittypes.StoreKey, bfttypes.DependModuleStoreTypeKV),
+		bfttypes.DependModuleStoreInfoNew(stakingtypes.StoreKey, bfttypes.DependModuleStoreTypeKV),
+		bfttypes.DependModuleStoreInfoNew(types.TStoreKey, bfttypes.DependModuleStoreTypeTransient),
+	}
 }
 
 // NamespaceInitGenesis namespace initializes the module's state from a provided genesis state.

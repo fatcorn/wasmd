@@ -223,8 +223,8 @@ replace (
 	cosmossdk.io/core v0.11.0 => git.everylink.ai/blockchain/melodiasdk-io-core v0.11.1-0.20241008063345-be6731d66c30
 	cosmossdk.io/store v1.0.2 => git.everylink.ai/blockchain/melodiasdk-io-store v1.0.3-0.20241010091126-1649ab1ee7e2
 	github.com/99designs/keyring => github.com/cosmos/keyring v1.2.0
-	github.com/cometbft/cometbft v0.38.6 => /Users/jack/workspace/go/hotbeat-consensus
-	github.com/cosmos/cosmos-sdk => /Users/jack/workspace/go/cosmos-sdk
+	github.com/cometbft/cometbft v0.38.6 => git.everylink.ai/blockchain/hotbeat-consensus v0.38.7-0.20241016090830-113a3004a708
+	github.com/cosmos/cosmos-sdk => git.everylink.ai/blockchain/melodia-sdk v0.50.7-0.20241018015618-b082ce3c7fc1
 
 	// dgrijalva/jwt-go is deprecated and doesn't receive security updates.
 	// See: https://github.com/cosmos/cosmos-sdk/issues/13134

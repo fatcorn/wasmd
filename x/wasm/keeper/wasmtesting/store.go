@@ -20,6 +20,16 @@ type mockCMS struct {
 	committed *bool
 }
 
+func (m *mockCMS) ListStores() map[storetypes.StoreKey]storetypes.CacheWrap {
+	//TODO implement me
+	panic("implement me")
+}
+
+func (m *mockCMS) ExpandStores(newStores map[storetypes.StoreKey]storetypes.CacheWrap) storetypes.CacheMultiStore {
+	//TODO implement me
+	panic("implement me")
+}
+
 func (m *mockCMS) Write() {
 	*m.committed = true
 }
